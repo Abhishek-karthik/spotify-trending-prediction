@@ -34,3 +34,6 @@ python create_trending_comparisons.py
 
 ## Notes
 - Don’t commit secrets (Spotify / Last.fm keys). Use environment variables via `.env`.
+
+## Full Guide
+- See `RUN_AND_USAGE_GUIDE.md` for complete setup, dataset expectations, execution flow, outputs, and troubleshooting.
