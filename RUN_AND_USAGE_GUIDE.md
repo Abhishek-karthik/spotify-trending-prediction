@@ -129,3 +129,53 @@ After a full run, verify:
 - Avoid hardcoding absolute file paths
 - Do not commit `.env`, raw large CSVs, or generated heavy plots
 - Commit code + lightweight JSON summaries for auditability
+
+## 10) Project Architecture (Quick View)
+
+```text
+Local CSV Datasets
+  |
+  v
+Data Loading + Cleaning
+  |
+  v
+Feature Engineering
+  |- Temporal / trend features
+  |- Spotify metadata enrichment (API)
+  |
+  v
+Model Training + Validation
+  |- Ensemble regressors
+  |- Metric evaluation (MAE/RMSE/R2 + ranking checks)
+  |
+  v
+Prediction Generation
+  |- Weekly outputs
+  |- Top-N candidate lists
+  |
+  v
+Comparison + Analysis
+  |- Trending comparison CSVs
+  |- Feature-importance and summary artifacts
+```
+
+## Core Components and Roles
+
+- `Spotify_Prediction_API.ipynb`: interactive end-to-end workflow for data enrichment, feature generation, and prediction experiments.
+- `ultimate_enhanced_model.py`: main model-training and evaluation script for repeatable runs.
+- `create_trending_comparisons.py`: post-processing utility that compares predicted trending behavior across weekly windows.
+- `analyze_trending.py`: additional analysis helper for trend-focused diagnostics.
+- `model_info.json`, `model_results.json`, `shap_feature_importance.json`: lightweight persisted artifacts for reporting and reproducibility.
+
+## 11) Output Interpretation Guide
+
+- Weekly output CSVs: row-level predicted popularity/trend values for the corresponding evaluation window.
+- Top-20 prediction CSVs: shortlisted tracks with strongest projected performance for that week.
+- Trending comparison CSVs: side-by-side comparison between expected and observed trend movement.
+- SHAP/feature importance JSON: global signal of which engineered variables influenced model decisions the most.
+
+Recommended interpretation sequence:
+1. Check model metrics first (`model_results.json`) to confirm acceptable fit quality.
+2. Review top predictions for ranking quality and face-validity.
+3. Inspect trend-comparison outputs for directional consistency.
+4. Use feature-importance artifacts to explain model behavior.
