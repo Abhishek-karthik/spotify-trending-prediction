@@ -1,0 +1,12 @@
+pandas
+numpy
+scikit-learn
+xgboost
+scipy
+matplotlib
+seaborn
+requests
+shap
+spotipy
+python-dotenv
+jupyter

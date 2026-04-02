@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.pyo
+*.pyp
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local caches
+.cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+krish_run_log*.txt
+
+# Data / outputs (keep repo lightweight)
+*.csv
+
+# Generated figures
+*.png
+
+# Notebooks: keep only the main one
+spoti.ipynb
+Spotify_Prediction_anti*.ipynb
+Spotify_Prediction_API_*.ipynb
+Spotify_Prediction_part2.ipynb
+Spotify_Prediction_Complete_PROPER.ipynb
+
+# Secrets
+.env
+.env.*
+!.env.example

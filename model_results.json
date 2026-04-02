@@ -1,0 +1,87 @@
+{
+  "model_type": "Stacked Ensemble (6 models + Ridge meta-learner)",
+  "features": 22,
+  "train_records": 213642,
+  "test_records": 60639,
+  "spotify_coverage": "1895/5919 (32.0%)",
+  "train_r2": 0.9999999862407754,
+  "test_r2": 0.9999999817499364,
+  "test_rmse": 1082.4071030605085,
+  "test_mae": 728.645452251406,
+  "xgb_best_params": {
+    "subsample": 0.8,
+    "n_estimators": 300,
+    "max_depth": 5,
+    "learning_rate": 0.1,
+    "colsample_bytree": 0.9
+  },
+  "week_results": [
+    {
+      "week": "Feb 1-8, 2020",
+      "records": 1578,
+      "r2": 0.9999999864311904,
+      "rmse": 948.4428323196419
+    },
+    {
+      "week": "Jun 1-8, 2020",
+      "records": 1581,
+      "r2": 0.9999999863986575,
+      "rmse": 948.770915911463
+    },
+    {
+      "week": "Aug 1-8, 2020",
+      "records": 1570,
+      "r2": 0.9999999479571715,
+      "rmse": 1858.7592102116523
+    },
+    {
+      "week": "Sep 1-8, 2020",
+      "records": 1559,
+      "r2": 0.9999999866416762,
+      "rmse": 946.5615753144158
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "position",
+      "importance": 0.8495749831199646
+    },
+    {
+      "feature": "lag_1",
+      "importance": 0.1352042257785797
+    },
+    {
+      "feature": "lag1_x_position",
+      "importance": 0.013043900951743126
+    },
+    {
+      "feature": "age_x_position",
+      "importance": 0.0009985571959987283
+    },
+    {
+      "feature": "total_tracks",
+      "importance": 0.0008598097483627498
+    },
+    {
+      "feature": "days_on_chart",
+      "importance": 4.8625035560689867e-05
+    },
+    {
+      "feature": "is_short_song",
+      "importance": 3.2801668567117304e-05
+    },
+    {
+      "feature": "rolling_3",
+      "importance": 3.123675924143754e-05
+    },
+    {
+      "feature": "artist_count",
+      "importance": 2.9515747883124277e-05
+    },
+    {
+      "feature": "song_age_days",
+      "importance": 2.575319740572013e-05
+    }
+  ],
+  "spotify_feature_importance": 0.0009946887148544192
+}

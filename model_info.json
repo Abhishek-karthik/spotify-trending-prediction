@@ -1,0 +1,54 @@
+{
+  "model_version": "V4_API",
+  "target": "streams_growth (log-transformed)",
+  "features": 55,
+  "feature_breakdown": {
+    "original_chart_features": 33,
+    "streams_features": 9,
+    "spotify_api_metadata": 9,
+    "interaction_features": 4
+  },
+  "spotify_api_features_available": [
+    "duration_ms",
+    "duration_minutes",
+    "is_long_song",
+    "is_short_song",
+    "explicit",
+    "song_age_days",
+    "is_collab",
+    "is_single",
+    "total_tracks"
+  ],
+  "spotify_api_features_blocked": [
+    "popularity",
+    "danceability",
+    "energy",
+    "loudness",
+    "speechiness",
+    "acousticness",
+    "instrumentalness",
+    "liveness",
+    "valence",
+    "tempo"
+  ],
+  "spotify_api_note": "audio_features and popularity blocked for apps created after Nov 2024",
+  "base_models": [
+    "XGBoost",
+    "GradientBoosting",
+    "ExtraTrees",
+    "RandomForest",
+    "Ridge",
+    "NeuralNetwork"
+  ],
+  "stacking": true,
+  "weighted_loss": true,
+  "training_period": "2017-2019",
+  "test_period": "2020 (4 weeks)",
+  "improvements_over_base": [
+    "9 Spotify track metadata features (duration_ms, explicit, release_date, album_type, total_tracks, artist_count + derived)",
+    "4 metadata\u00d7chart interaction features",
+    "TimeSeriesSplit for XGBoost tuning (no future leakage in CV)",
+    "Trending comparison CSVs generated",
+    "Rank-based metrics (top20_recall, binary_accuracy)"
+  ]
+}
